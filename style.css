@@ -1,8 +1,11 @@
 :root {
-    --bg: #fff;
-    --fg: #222;
-    --muted: #555;
-    --accent: #06c;
+    --bg: #2e3440;
+    --fg: #eceff4;
+    --subtitle: #81a1c1;
+    --card: #3b4252;
+    --muted: #d8dee9;
+    --link: #8fbcbb;
+    --link-active: #d08770;
 }
 
 body {
@@ -30,7 +33,7 @@ p {
 }
 
 a {
-    color: var(--accent);
+    color: var(--link);
     border-radius: 4px;
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -41,9 +44,13 @@ a:hover {
     text-decoration-thickness: 2px;
 }
 
+a:active {
+    color: var(--link-active);
+}
+
 a:focus-visible {
     text-decoration: none;
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--link);
     outline-offset: 2px;
 }
 
@@ -74,12 +81,14 @@ footer {
 }
 
 .subtitle {
+    color: var(--subtitle);
     margin: 0;
 }
 
 .card {
+    background-color: var(--card);
     border-radius: 16px;
     margin-top: 1.5rem;
     padding: 1.25rem;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
