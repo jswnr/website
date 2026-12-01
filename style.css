@@ -1,34 +1,40 @@
 :root {
     --bg: #2e3440;
     --fg: #eceff4;
-    --subtitle: #81a1c1;
-    --card: #3b4252;
     --muted: #d8dee9;
+    --border: #4c566a;
+    --surface: #3b4252;
+    --accent: #81a1c1;
     --link: #8fbcbb;
     --link-active: #d08770;
 }
 
-body {
-    font-family: sans-serif;
-    color: var(--fg);
-    background-color: var(--bg);
-    font-size: 1rem;
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+* {
     margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, sans-serif;
+    font-size: 1rem;
 }
 
 h1 {
     font-size: 2rem;
-    margin: 0;
 }
 
 h2 {
     font-size: 1.5rem;
-    margin: 0;
 }
 
 p {
     color: var(--muted);
-    margin: 0;
     line-height: 1.5;
 }
 
@@ -54,24 +60,35 @@ a:focus-visible {
     outline-offset: 2px;
 }
 
-ul {
-    list-style: none;
-    margin: 1rem 0 0 0;
-    padding-left: 0;
+main {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 0;
+    margin: 2rem 0;
 }
 
-ul li {
-    color: var(--muted);
+section {
+    padding-bottom: 1.5rem;
 }
 
-ul li + li {
-    margin-top: 0.5rem;
+section:last-child {
+    padding-bottom: 0;
+}
+
+section h2 {
+    margin-bottom: 0.75rem;
+}
+
+section p + p {
+    margin-top: 1rem;
 }
 
 footer {
-    text-align: center;
     font-size: 0.875rem;
-    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
 }
 
 .wrap {
@@ -81,18 +98,21 @@ footer {
 }
 
 .subtitle {
-    color: var(--subtitle);
-    margin: 0;
+    color: var(--accent);
 }
 
-.card {
-    background-color: var(--card);
-    border-radius: 16px;
-    margin-top: 1.5rem;
-    padding: 1.25rem;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
 }
 
-.card p {
-    margin: 1rem 0 0 0;
+.tags > li {
+    background-color: var(--surface);
+    color: var(--fg);
+    font-size: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.25rem 0.5rem;
 }
